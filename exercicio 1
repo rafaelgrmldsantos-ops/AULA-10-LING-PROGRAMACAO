@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, i;
+    int *vetor;
+
+    // Pergunta ao usuário quantos valores ele deseja informar
+    printf("Quantos numeros voce ira digitar? ");
+    scanf("%d", &n);
+
+    // Reserva dinamicamente espaço na memória para o vetor
+    vetor = (int *) malloc(n * sizeof(int));
+
+    if (vetor == NULL) {
+        // Caso a alocação falhe, exibe uma mensagem de erro e encerra o programa
+        printf("Erro ao alocar memoria.\n");
+        return 1;
+    }
+
+    // Solicita os números e armazena no vetor
+    printf("Digite os %d numeros:\n", n);
+    for (i = 0; i < n; i++) {
+        printf("Numero %d: ", i + 1);
+        scanf("%d", &vetor[i]);
+    }
+
+    // Mostra somente os números que são pares
+    printf("\nNumeros pares digitados:\n");
+    for (i = 0; i < n; i++) {
+        if (vetor[i] % 2 == 0) {
+            printf("%d ", vetor[i]);
+        }
+    }
+    printf("\n");
+
+    // Libera a área de memória que foi utilizada pelo vetor
+    free(vetor);
+
+    return 0;
+}

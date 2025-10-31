@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n1, n2, i;
+    int *vetor1, *vetor2, *vetorConcat;
+
+    // Solicita ao usuário o tamanho de cada um dos dois vetores
+    printf("Digite o tamanho do primeiro vetor: ");
+    scanf("%d", &n1);
+
+    printf("Digite o tamanho do segundo vetor: ");
+    scanf("%d", &n2);
+
+    // Faz a alocação dinâmica dos dois vetores principais
+    vetor1 = (int *) malloc(n1 * sizeof(int));
+    vetor2 = (int *) malloc(n2 * sizeof(int));
+
+    if (vetor1 == NULL || vetor2 == NULL) {
+        // Caso a reserva de memória falhe, mostra uma mensagem e encerra o programa
+        printf("Erro ao alocar a memoria.\n");
+        return 1;
+    }
+
+    // Lê os elementos do primeiro vetor
+    printf("\nPreencha o primeiro vetor:\n");
+    for (i = 0; i < n1; i++) {
+        printf("vetor1[%d]: ", i);
+        scanf("%d", &vetor1[i]);
+    }
+
+    // Lê os elementos do segundo vetor
+    printf("\nPreencha o segundo vetor:\n");
+    for (i = 0; i < n2; i++) {
+        printf("vetor2[%d]: ", i);
+        scanf("%d", &vetor2[i]);
+    }
+
+    // Cria dinamicamente o vetor que armazenará a junção dos dois anteriores
+    vetorConcat = (int *) malloc((n1 + n2) * sizeof(int));
+    if (vetorConcat == NULL) {
+        // Se não houver memória suficiente, libera o que já foi usado e encerra
+        printf("Erro ao alocar a memoria.\n");
+        free(vetor1);
+        free(vetor2);
+        return 1;
+    }
+
+    // Transfere os valores do primeiro vetor para o vetor final
+    for (i = 0; i < n1; i++) {
+        vetorConcat[i] = vetor1[i];
+    }
+
+    // Transfere os valores do segundo vetor para o vetor final
+    for (i = 0; i < n2; i++) {
+        vetorConcat[n1 + i] = vetor2[i];
+    }
+
+    // Mostra na tela o vetor resultante da concatenação
+    printf("\nVetor concatenado:\n");
+    for (i = 0; i < n1 + n2; i++) {
+        printf("%d ", vetorConcat[i]);
+    }
+    printf("\n");
+
+    // Desaloca toda a memória usada pelo programa
+    free(vetor1);
+    free(vetor2);
+    free(vetorConcat);
+
+    return 0;
+}
